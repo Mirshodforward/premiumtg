@@ -425,6 +425,7 @@ Bloklanish xavfi haqida: [rasmiy sovg'a orqali olingan Premium xavfsizmi](/blog/
   {
     slug: "telegram-premium-juda-arzon-nega",
     date: "2026-03-14",
+    updated: "2026-12-25",
     category: "xavfsizlik",
     priority: 0.7,
     keywords: [
@@ -481,11 +482,11 @@ Bu xarajatlar yig'indisi **pol** hosil qiladi. Halol xizmat undan past sota olma
 | Support tez javob beradi | javob yo'q yoki kechikadi |
 | Kafolat va tranzaksiya raqami bor | hech qanday iz yo'q |
 
-> Halol narx formulasi oddiy: **tannarx + kichik xizmat haqi**. Aynan shu formula xizmatga 10 soniyalik avtomatik yetkazishga va obunaning barqarorligiga kafolat berish imkonini beradi.
+> Halol narx formulasi oddiy: **tannarx + kichik xizmat haqi**. Shunda xizmat obunani avtomatik yetkaza oladi va u keyin bekor bo'lib qolmaydi.
 
 ## Haqiqiy tejash qayerda?
 
-Chegirma izlash o'rniga [uzoq muddatli paketni](/blog/telegram-premium-3-6-12-oy-qaysi-paket) tanlang: 12 oylikda oylik narx 57 000 dan 35 000 so'mga tushadi — bu 38% lik doimiy va xavfsiz "chegirma". Ustiga [referal bonuslar](/blog/premiumtg-referal-bonus).`,
+Chegirma izlash o'rniga [uzoq muddatli paketni](/blog/telegram-premium-3-6-12-oy-qaysi-paket) tanlang: 12 oylikda oylik narx {{oyMing3}} dan {{oyMing12}} so'mga tushadi — bu {{foiz12}}% lik doimiy va xavfsiz "chegirma". Ustiga [referal bonuslar](/blog/premiumtg-referal-bonus).`,
       ru: `Если видите предложение сильно ниже рынка — остановитесь на минуту. Ниже математика причин.
 
 ## Себестоимость Premium
@@ -519,11 +520,11 @@ Chegirma izlash o'rniga [uzoq muddatli paketni](/blog/telegram-premium-3-6-12-oy
 | Поддержка отвечает быстро | ответа нет или с задержкой |
 | Есть гарантия и номер транзакции | никаких следов |
 
-> Формула честной цены проста: **себестоимость + небольшая наценка за сервис**. Именно она позволяет гарантировать автоматическую доставку за 10 секунд и стабильность подписки.
+> Формула честной цены проста: **себестоимость + небольшая наценка за сервис**. Тогда сервис может доставлять подписку автоматически, и она не слетает потом.
 
 ## Где настоящая экономия?
 
-Вместо поиска скидок возьмите [длинный пакет](/blog/telegram-premium-3-6-12-oy-qaysi-paket): в годовом цена падает с 57 000 до 35 000 сум в месяц — это постоянная и безопасная «скидка» в 38%. Плюс [реферальные бонусы](/blog/premiumtg-referal-bonus).`,
+Вместо поиска скидок возьмите [длинный пакет](/blog/telegram-premium-3-6-12-oy-qaysi-paket): в годовом цена падает с {{oyMing3}} до {{oyMing12}} сум в месяц — это постоянная и безопасная «скидка» в {{foiz12}}%. Плюс [реферальные бонусы](/blog/premiumtg-referal-bonus).`,
     },
   },
 

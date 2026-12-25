@@ -107,7 +107,7 @@ export const CATEGORIES: {
   {
     id: "stars",
     label: {
-      uz: "Stars va sovg'alar",
+      uz: "Stars va sovg‘alar",
       ru: "Stars и подарки",
       en: "Stars & gifts",
     },

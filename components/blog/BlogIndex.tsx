@@ -2,8 +2,9 @@
 import { useMemo, useState } from "react";
 import { CATEGORIES, tx, type BlogSummary } from "@/lib/blog/types";
 import { useLang } from "../LanguageContext";
-import ArticleCard from "./ArticleCard";
+import ArticleRow from "./ArticleRow";
 import { SearchIcon } from "../icons";
+
 function normalize(value: string) {
   return value
     .toLowerCase()
@@ -11,47 +12,16 @@ function normalize(value: string) {
     .replace(/\s+/g, " ")
     .trim();
 }
+
 export default function BlogIndex({
   posts: allPosts,
 }: {
   posts: BlogSummary[];
 }) {
-  const { lang } = useLang();
+  const { lang, tr } = useLang();
+  const b = tr.blog;
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
-  const words =
-    lang === "ru"
-      ? [
-          "Больше о Telegram.",
-          "Всё о Premium.",
-          "Обновления, оплата в Узбекистане и полезные инструкции. Ссылки на источники указаны в проверенных статьях.",
-          "Все",
-          "Поиск статей...",
-          "статей",
-          "Ничего не найдено. Попробуйте другое слово.",
-          "Сбросить фильтры",
-        ]
-      : lang === "en"
-        ? [
-            "More about Telegram.",
-            "Everything Premium.",
-            "Updates, payments in Uzbekistan and useful guides. Reviewed articles include links to their sources.",
-            "All",
-            "Search articles...",
-            "articles",
-            "No articles found. Try another word.",
-            "Reset filters",
-          ]
-        : [
-            "Telegram haqida ko‘proq.",
-            "Premium haqida barchasi.",
-            "Yangilanishlar, O‘zbekistonda to‘lov va amaliy yo‘riqnomalar. Tekshirilgan maqolalarda manbalarga havolalar bor.",
-            "Barchasi",
-            "Maqolalardan qidirish...",
-            "ta maqola",
-            "Maqola topilmadi. Boshqa so‘z bilan qidirib ko‘ring.",
-            "Filtrlarni tozalash",
-          ];
   const posts = useMemo(
     () =>
       allPosts.filter(
@@ -63,72 +33,76 @@ export default function BlogIndex({
       ),
     [allPosts, category, query, lang],
   );
+  const tabs = [
+    { id: "all", label: b.all, count: allPosts.length },
+    ...CATEGORIES.map((c) => ({
+      id: c.id as string,
+      label: tx(c.label, lang),
+      count: allPosts.filter((p) => p.category === c.id).length,
+    })),
+  ].filter((tab) => tab.count > 0);
   return (
     <>
-      <section className="blog-hero">
-        <div className="container-wide">
-          <span className="eyebrow">PREMIUMTG / JOURNAL</span>
-          <h1>
-            {words[0]}
-            <br />
-            <span>{words[1]}</span>
-          </h1>
-          <p>{words[2]}</p>
-          <span className="blog-count">
-            {allPosts.length} {words[5]} · PREMIUMTG
-          </span>
-        </div>
-      </section>
-      <section className="container-wide">
-        <div className="blog-controls">
-          <div className="category-filters" aria-label={words[3]}>
-            <button
-              aria-pressed={category === "all"}
-              onClick={() => setCategory("all")}
-            >
-              {words[3]}
-            </button>
-            {CATEGORIES.map((c) => (
-              <button
-                key={c.id}
-                aria-pressed={category === c.id}
-                onClick={() => setCategory(c.id)}
-              >
-                {tx(c.label, lang)}
-              </button>
-            ))}
+      <section className="page-head glow">
+        <div className="wrap blog-head">
+          <div>
+            <h1>{b.title}</h1>
+            <p className="lead">{b.lead}</p>
           </div>
-          <label className="search-field">
+          <label className="search">
             <SearchIcon />
-            <span className="sr-only">{words[4]}</span>
+            <span className="sr-only">{b.search}</span>
             <input
               type="search"
-              placeholder={words[4]}
+              placeholder={b.search}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
           </label>
         </div>
-        <p className="results-count" role="status">
-          {posts.length} {words[5]}
+      </section>
+      <div
+        className="tabs paper"
+        data-light=""
+        role="group"
+        aria-label={b.title}
+      >
+        <div className="wrap">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              aria-pressed={category === tab.id}
+              onClick={() => setCategory(tab.id)}
+            >
+              {tab.label}
+              <span aria-hidden="true">{tab.count}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <section className="wrap blog-list">
+        <p className="found" role="status">
+          {posts.length} {b.count}
         </p>
         {posts.length ? (
-          <div className="article-grid blog-grid">
-            {posts.map((post, i) => (
-              <ArticleCard post={post} lang={lang} index={i} key={post.slug} />
+          <div className="rows rows-2">
+            {posts.map((post) => (
+              <ArticleRow post={post} lang={lang} as="h2" key={post.slug} />
             ))}
           </div>
         ) : (
           <div className="empty-state">
-            <p>{words[6]}</p>
+            <p>{b.empty}</p>
             <button
-              className="button button-light"
+              type="button"
+              className="btn"
               onClick={() => {
                 setCategory("all");
                 setQuery("");
               }}
             >
-              {words[7]}
+              {b.reset}
             </button>
           </div>
         )}

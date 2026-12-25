@@ -50,3 +50,21 @@ export function formatDate(date: string, lang: Lang): string {
   const name = MONTHS[lang][month - 1];
   return lang === "en" ? `${name} ${day}, ${year}` : `${day} ${name}, ${year}`;
 }
+
+/** Gap ichidagi to‘liq sana: «2026-yil 25-dekabr», «25 декабря 2026 года», «December 25, 2026» */
+export function longDate(date: string, lang: Lang): string {
+  const [year, month, day] = date.slice(0, 10).split("-").map(Number);
+  const name = MONTHS[lang][month - 1];
+  if (lang === "uz") return `${year}-yil ${day}-${name}`;
+  if (lang === "ru") return `${day} ${name} ${year} года`;
+  return `${name} ${day}, ${year}`;
+}
+
+/** Bugundan `months` oy keyingi kun (YYYY-MM-DD). 31-avgust + 6 oy → 28-fevral */
+export function addMonths(from: Date, months: number): string {
+  const first = new Date(from.getFullYear(), from.getMonth() + months, 1);
+  const last = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+  const day = Math.min(from.getDate(), last);
+  const two = (n: number) => String(n).padStart(2, "0");
+  return `${first.getFullYear()}-${two(first.getMonth() + 1)}-${two(day)}`;
+}

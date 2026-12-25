@@ -1,5 +1,7 @@
+import "./film.css";
+import "./phone.css";
 import { SITE, PREMIUM_PLANS } from "@/lib/site";
-import { getBlogPost, summarizePost } from "@/lib/blog";
+import { BLOG_POSTS, getBlogPost, summarizePost } from "@/lib/blog";
 import { HOME_FAQ } from "@/lib/home-content";
 import Header from "@/components/Header";
 import Landing from "@/components/Landing";
@@ -45,11 +47,16 @@ export default function HomePage() {
       },
     ],
   };
-  const featured = [
+  const picked = [
     "telegram-premium-ozbekistonda-tolov-usullari",
     "telegram-2026-avgust-yangiliklari",
     "telegram-premium-rich-text-editor-2026",
-  ].map((slug) => summarizePost(getBlogPost(slug)!));
+  ];
+  // Blog qatorlari: ikki eng yangi maqola va uchta doimiy
+  const rows = [
+    ...BLOG_POSTS.filter((p) => !picked.includes(p.slug)).slice(0, 2),
+    ...picked.map((slug) => getBlogPost(slug)!),
+  ].map(summarizePost);
   return (
     <>
       <script
@@ -60,7 +67,7 @@ export default function HomePage() {
       />
       <Header />
       <main id="main-content">
-        <Landing posts={featured} />
+        <Landing posts={rows} />
       </main>
       <Footer />
     </>

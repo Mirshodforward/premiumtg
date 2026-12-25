@@ -1,4 +1,5 @@
-// Markaziy konfiguratsiya — narxlar, aloqa va sayt ma'lumotlari shu yerda boshqariladi.
+// Markaziy konfiguratsiya: narxlar, to‘lov usullari, aloqa va sayt ma’lumotlari shu yerda boshqariladi.
+import type { Lang } from "./translations";
 
 export const SITE = {
   name: "Premiumtg",
@@ -25,58 +26,64 @@ export function botCtaUrl(place: string): string {
   return `${SITE.botUrl}?start=site_premiumtg_${place}`;
 }
 
+/** Narx va to‘lov foizlari @premiumtg_uzbot do‘koni bilan oxirgi marta solishtirilgan kun */
+export const PRICES_CHECKED = "2026-12-25";
+
 export type Plan = {
   id: string;
   duration: string;
   months: number;
+  /** Qo‘shimcha haqsiz narx (QR yoki karta o‘tkazmasi), so‘m */
   price: number;
-  perMonth?: number;
-  badge?: string;
-  popular?: boolean;
+  perMonth: number;
+  /** 3 oylik narxda shuncha oy olishga nisbatan foyda, % */
+  saving: number;
 };
 
-// Username yetarli — akkauntga kirish shart emas, 10 soniyada avtomatik faollashadi.
-export const PREMIUM_PLANS: Plan[] = [
-  {
-    id: "premium-3",
-    duration: "3 oy",
-    months: 3,
-    price: 172000,
-    perMonth: Math.round(172000 / 3),
-  },
-  {
-    id: "premium-6",
-    duration: "6 oy",
-    months: 6,
-    price: 232000,
-    perMonth: Math.round(232000 / 6),
-    badge: "Eng ommabop",
-    popular: true,
-  },
-  {
-    id: "premium-12",
-    duration: "12 oy",
-    months: 12,
-    price: 422000,
-    perMonth: Math.round(422000 / 12),
-    badge: "Eng tejamkor",
-  },
+// Narx o‘zgarsa faqat shu ro‘yxatni tahrirlang: oylik hisob, foyda, jadval va FAQ o‘zi hisoblanadi.
+const PRICES: [months: number, price: number][] = [
+  [3, 159900],
+  [6, 216000],
+  [12, 388000],
 ];
 
-// Akkauntga kirib berish xizmati — alohida xizmat.
-export const LOGIN_PLANS: Plan[] = [
+const baseMonth = PRICES[0][1] / PRICES[0][0];
+
+export const PREMIUM_PLANS: Plan[] = PRICES.map(([months, price]) => ({
+  id: `premium-${months}`,
+  duration: `${months} oy`,
+  months,
+  price,
+  perMonth: Math.round(price / months),
+  saving: Math.round((1 - price / (baseMonth * months)) * 100),
+}));
+
+// Akkauntga kirib berish xizmati — alohida xizmat, saytda ko‘rsatilmaydi.
+export const LOGIN_PLANS = [
   { id: "login-1", duration: "1 oy", months: 1, price: 50000 },
-  {
-    id: "login-12",
-    duration: "1 yil",
-    months: 12,
-    price: 300000,
-    badge: "Tejamkor",
-  },
+  { id: "login-12", duration: "1 yil", months: 12, price: 300000 },
 ];
 
-export function formatSom(value: number): string {
-  return value.toLocaleString("ru-RU").replace(/,/g, " ") + " so'm";
+/** Botdagi to‘lov usullari va ularning qo‘shimcha haqi (%) */
+export const PAY_FEES = { transfer: 0, sbp: 3, apps: 12 } as const;
+
+/** Do‘kon qo‘shimcha haqni 100 so‘mgacha yaxlitlaydi */
+export function withFee(price: number, fee: number): number {
+  return fee ? Math.round((price * (100 + fee)) / 10000) * 100 : price;
 }
 
-export const SITE_UPDATED = "2026-09-14";
+/** 388000 → «388 000» (uzilmaydigan bo‘shliq bilan, uch tilda bir xil) */
+export function num(value: number): string {
+  return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+}
+
+const CURRENCY: Record<Lang, string> = { uz: "so‘m", ru: "сум", en: "so‘m" };
+
+export function som(value: number, lang: Lang = "uz"): string {
+  return `${num(value)}\u00a0${CURRENCY[lang]}`;
+}
+
+/** Avtoblogyoz yozgan maqolalar shu nom bilan chaqiradi (lib/blog/posts/auto/*.ts) */
+export const formatSom = (value: number) => som(value);
+
+export const SITE_UPDATED = "2026-12-25";

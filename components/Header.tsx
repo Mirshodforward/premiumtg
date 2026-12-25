@@ -4,12 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLang } from "./LanguageContext";
 import { LANGS, type Lang } from "@/lib/translations";
-import { SITE, botCtaUrl } from "@/lib/site";
-import { ArrowUpRightIcon } from "./icons";
+import { botCtaUrl } from "@/lib/site";
+import { OutIcon } from "./icons";
 
 export default function Header() {
   const { lang, setLang, tr } = useLang();
   const [open, setOpen] = useState(false);
+  // Har sahifa qorong‘i qism bilan boshlanadi, oq qism tepaga yetganda sarlavha ham oqaradi
+  const [solid, setSolid] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const nav = [
@@ -20,6 +22,7 @@ export default function Header() {
     { href: "/#faq", label: tr.nav.faq },
   ];
   useEffect(() => {
+    if (!open) return;
     const escape = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
@@ -28,74 +31,80 @@ export default function Header() {
     };
     document.addEventListener("keydown", escape);
     return () => document.removeEventListener("keydown", escape);
-  }, []);
+  }, [open]);
+  useEffect(() => {
+    const check = () => {
+      const paper = document.querySelector("[data-light]");
+      setSolid(!!paper && paper.getBoundingClientRect().top < 44);
+    };
+    check();
+    addEventListener("scroll", check, { passive: true });
+    return () => removeEventListener("scroll", check);
+  }, [pathname]);
+  const links = nav.map((n) => (
+    <Link
+      key={n.href}
+      href={n.href}
+      aria-current={
+        n.href === "/blog" && pathname.startsWith("/blog") ? "page" : undefined
+      }
+      onClick={() => setOpen(false)}
+    >
+      {n.label}
+    </Link>
+  ));
   return (
-    <header className="site-header">
-      <div className="container-wide header-inner">
+    <header
+      className="top"
+      data-solid={solid || undefined}
+      data-open={open || undefined}
+    >
+      <div className="wrap top-in">
         <Link
           href="/"
           className="brand"
           onClick={() => setOpen(false)}
-          aria-label="Premiumtg — bosh sahifa"
+          aria-label="Premiumtg, bosh sahifa"
         >
-          <span className="brand-mark">
-            <img src="/brand/star-128.png" alt="" width={34} height={34} />
-          </span>
-          premium<span className="brand-light">tg</span>
-          <span className="brand-dot">.</span>
+          <img src="/brand/star-224.webp" alt="" width={36} height={36} />
+          premiumtg
         </Link>
-        <nav className="desktop-nav" aria-label="Asosiy navigatsiya">
-          {nav.map((n) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              aria-current={n.href === pathname ? "page" : undefined}
-            >
-              {n.label}
-            </Link>
-          ))}
+        <nav className="top-nav" aria-label="Asosiy navigatsiya">
+          {links}
         </nav>
-        <div className="header-actions">
-          <label className="language-select">
-            <span className="sr-only">Til / Language</span>
-            <select
-              value={lang}
-              onChange={(e) => setLang(e.target.value as Lang)}
-            >
-              {LANGS.map((l) => (
-                <option key={l.code} value={l.code}>
-                  {l.code.toUpperCase()}
-                </option>
-              ))}
-            </select>
-          </label>
-          <a
-            className="button button-dark header-buy"
-            href={botCtaUrl("header")}
-            target="_blank"
-            rel="noopener noreferrer"
+        <label className="lang">
+          <span className="sr-only">Til / Language</span>
+          <select
+            value={lang}
+            onChange={(e) => setLang(e.target.value as Lang)}
           >
-            {tr.nav.buy}
-            <ArrowUpRightIcon />
-          </a>
-          <button
-            ref={menuButton}
-            className="icon-button mobile-menu-button"
-            aria-label="Menyu"
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            onClick={() => setOpen(!open)}
-          >
-            {open ? (
-              "×"
-            ) : (
-              <span className="hamburger">
-                <i />
-                <i />
-              </span>
-            )}
-          </button>
-        </div>
+            {LANGS.map((l) => (
+              <option key={l.code} value={l.code}>
+                {l.code.toUpperCase()}
+              </option>
+            ))}
+          </select>
+        </label>
+        <a
+          className="btn top-buy"
+          href={botCtaUrl("header")}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {tr.nav.buy}
+        </a>
+        <button
+          ref={menuButton}
+          type="button"
+          className="burger"
+          aria-label="Menyu"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          onClick={() => setOpen(!open)}
+        >
+          <i />
+          <i />
+        </button>
       </div>
       {open && (
         <nav
@@ -103,19 +112,15 @@ export default function Header() {
           className="mobile-nav"
           aria-label="Mobil navigatsiya"
         >
-          {nav.map((n) => (
-            <Link key={n.href} href={n.href} onClick={() => setOpen(false)}>
-              {n.label}
-              <ArrowUpRightIcon />
-            </Link>
-          ))}
+          {links}
           <a
+            className="btn btn-prem"
             href={botCtaUrl("menu")}
             target="_blank"
             rel="noopener noreferrer"
-            className="button button-dark"
           >
             {tr.nav.buy}
+            <OutIcon />
           </a>
         </nav>
       )}

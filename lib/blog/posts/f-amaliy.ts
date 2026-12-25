@@ -326,6 +326,7 @@ Premium переезжает вместе с аккаунтом. Входите 
   {
     slug: "telegram-premium-iphone-android-narxi",
     date: "2026-05-24",
+    updated: "2026-12-25",
     category: "amaliy",
     priority: 0.65,
     keywords: [
@@ -373,7 +374,7 @@ Obuna **akkauntga** beriladi, qurilmaga emas. Shuning uchun:
 | Kompyuter | bir xil |
 | Planshet | bir xil |
 
-Narxlar faqat **muddatga** bog'liq: 3 oy — 172 000, 6 oy — 232 000, 12 oy — 422 000 so'm. [To'liq jadval](/blog/telegram-premium-narxi-2026)
+Narxlar faqat **muddatga** bog'liq: 3 oy — {{narx3}}, 6 oy — {{narx6}}, 12 oy — {{narx12}} so'm. [To'liq jadval](/blog/telegram-premium-narxi-2026)
 
 ## Qanday ishlaydi?
 
@@ -408,7 +409,7 @@ Agar sizda iPhone bo'lsa va ilova ichidagi narx yuqori tuyulsa, bu tabiiy — do
 | Компьютер | одинаковая |
 | Планшет | одинаковая |
 
-Цена зависит только от **срока**: 3 месяца — 172 000, 6 месяцев — 232 000, 12 месяцев — 422 000 сум. [Полная таблица](/blog/telegram-premium-narxi-2026)
+Цена зависит только от **срока**: 3 месяца — {{narx3}}, 6 месяцев — {{narx6}}, 12 месяцев — {{narx12}} сум. [Полная таблица](/blog/telegram-premium-narxi-2026)
 
 ## Как это работает?
 
@@ -425,6 +426,7 @@ Agar sizda iPhone bo'lsa va ilova ichidagi narx yuqori tuyulsa, bu tabiiy — do
   {
     slug: "telegram-premium-talabalar-uchun",
     date: "2026-05-27",
+    updated: "2026-12-25",
     category: "amaliy",
     priority: 0.7,
     keywords: [
@@ -444,8 +446,8 @@ Agar sizda iPhone bo'lsa va ilova ichidagi narx yuqori tuyulsa, bu tabiiy — do
       en: "Do students need Telegram Premium?",
     },
     excerpt: {
-      uz: "Majburiy emas, lekin talabalar undan eng ko'p foyda oladigan guruhlardan biri: dars materiallarini 4 GB'gacha yuborish, 1000 talik kanal limiti, ustozlarning uzun ovozli xabarlarini matnga aylantirish, chet tilidagi o'quv kanallarini tarjima qilish va reklamasiz toza lenta. Yillik paketda oyiga ≈35 000 so'm.",
-      ru: "Не обязателен, но студенты — одна из групп, извлекающих максимум пользы: отправка учебных материалов до 4 ГБ, лимит в 1000 каналов, расшифровка длинных голосовых от преподавателей, перевод иностранных учебных каналов и чистая лента без рекламы. В годовом пакете ≈35 000 сум в месяц.",
+      uz: "Majburiy emas, lekin talabalar undan eng ko'p foyda oladigan guruhlardan biri: dars materiallarini 4 GB'gacha yuborish, 1000 talik kanal limiti, ustozlarning uzun ovozli xabarlarini matnga aylantirish, chet tilidagi o'quv kanallarini tarjima qilish va reklamasiz toza lenta. Yillik paketda oyiga ≈{{oyMing12}} so'm.",
+      ru: "Не обязателен, но студенты — одна из групп, извлекающих максимум пользы: отправка учебных материалов до 4 ГБ, лимит в 1000 каналов, расшифровка длинных голосовых от преподавателей, перевод иностранных учебных каналов и чистая лента без рекламы. В годовом пакете ≈{{oyMing12}} сум в месяц.",
     },
     content: {
       uz: `To'g'risini aytganda — Premium hech kimga "majburiy" emas. Lekin talabalar undan eng ko'p foyda oladigan guruhlardan biri. Sabablarini ko'rib chiqamiz.
@@ -466,9 +468,9 @@ Agar sizda iPhone bo'lsa va ilova ichidagi narx yuqori tuyulsa, bu tabiiy — do
 
 | Paket | Oyiga | Nimaga teng |
 |---|---|---|
-| 12 oy | ≈35 167 so'm | ikki marta tushlik |
-| 6 oy | ≈38 667 so'm | uch piyola kofe |
-| 3 oy | ≈57 333 so'm | bir marta kino |
+| 12 oy | ≈{{oy12}} so'm | ikki marta tushlik |
+| 6 oy | ≈{{oy6}} so'm | uch piyola kofe |
+| 3 oy | ≈{{oy3}} so'm | bir marta kino |
 
 Talabaga mos eng arzon variant — **12 oylik paket**.
 
@@ -496,9 +498,9 @@ Talabaga mos eng arzon variant — **12 oylik paket**.
 
 | Пакет | В месяц | Чему равно |
 |---|---|---|
-| 12 месяцев | ≈35 167 сум | два обеда |
-| 6 месяцев | ≈38 667 сум | три чашки кофе |
-| 3 месяца | ≈57 333 сум | один поход в кино |
+| 12 месяцев | ≈{{oy12}} сум | два обеда |
+| 6 месяцев | ≈{{oy6}} сум | три чашки кофе |
+| 3 месяца | ≈{{oy3}} сум | один поход в кино |
 
 Самый экономный вариант для студента — **годовой пакет**.
 
@@ -514,6 +516,7 @@ Talabaga mos eng arzon variant — **12 oylik paket**.
   {
     slug: "telegram-premium-biznes-uchun",
     date: "2026-05-30",
+    updated: "2026-12-25",
     category: "amaliy",
     priority: 0.75,
     keywords: [
@@ -555,9 +558,9 @@ Talabaga mos eng arzon variant — **12 oylik paket**.
 
 | Ko'rsatkich | Qiymat |
 |---|---|
-| Yillik paket | 422 000 so'm |
-| Oyiga | ≈35 167 so'm |
-| Kuniga | ≈1 170 so'm |
+| Yillik paket | {{narx12}} so'm |
+| Oyiga | ≈{{oy12}} so'm |
+| Kuniga | ≈{{kun12}} so'm |
 | Qoplanishi | odatda bitta bitim |
 
 Ya'ni bitta mijoz bilan tuzilgan bitim ko'p hollarda butun oylik xarajatni qoplaydi.
@@ -570,7 +573,7 @@ Ya'ni bitta mijoz bilan tuzilgan bitim ko'p hollarda butun oylik xarajatni qopla
 - kuryer va yetkazib berish xizmatlari;
 - kichik studiyalar va agentliklar.
 
-> Biznes akkauntingiz username'ini kiriting — 10 soniyada ish quroli tayyor.
+> Biznes akkauntingiz username'ini kiriting, to'lov tasdiqlangach ish quroli bir-ikki daqiqada tayyor.
 
 Kanal yuritayotgan bo'lsangiz: [kanal adminlari uchun Premium](/blog/telegram-premium-kanal-adminlari-uchun).`,
       ru: `В Узбекистане значительная часть торговли идёт в Telegram — и здесь Premium превращается в рабочий инструмент.
@@ -591,9 +594,9 @@ Kanal yuritayotgan bo'lsangiz: [kanal adminlari uchun Premium](/blog/telegram-pr
 
 | Показатель | Значение |
 |---|---|
-| Годовой пакет | 422 000 сум |
-| В месяц | ≈35 167 сум |
-| В день | ≈1 170 сум |
+| Годовой пакет | {{narx12}} сум |
+| В месяц | ≈{{oy12}} сум |
+| В день | ≈{{kun12}} сум |
 | Окупаемость | обычно одна сделка |
 
 То есть одна сделка с клиентом в большинстве случаев покрывает месячные расходы целиком.
@@ -606,7 +609,7 @@ Kanal yuritayotgan bo'lsangiz: [kanal adminlari uchun Premium](/blog/telegram-pr
 - курьерским службам и доставке;
 - небольшим студиям и агентствам.
 
-> Укажите username бизнес-аккаунта — и через 10 секунд рабочий инструмент готов.
+> Укажите username бизнес-аккаунта: после подтверждения оплаты рабочий инструмент готов через минуту-две.
 
 Если вы ведёте канал: [Premium для админов каналов](/blog/telegram-premium-kanal-adminlari-uchun).`,
     },
@@ -718,6 +721,7 @@ Stories imkoniyatlari: [Premium Stories'da nima beradi](/blog/telegram-stories-p
   {
     slug: "telegram-premium-chegirma-aksiya",
     date: "2026-06-05",
+    updated: "2026-12-25",
     category: "amaliy",
     priority: 0.65,
     keywords: [
@@ -737,8 +741,8 @@ Stories imkoniyatlari: [Premium Stories'da nima beradi](/blog/telegram-stories-p
       en: "When do Telegram Premium discounts and promos happen?",
     },
     excerpt: {
-      uz: "Telegram'ning o'z aksiyalari muntazam emas va ko'pincha ilova ichidagi to'lovlarga taalluqli. Amaliyroq manba — doimiy ishlaydigan ikki mexanizm: uzoq muddatli paket (12 oylikda oylik narx 38% arzonlashadi) va referal bonuslar. Bu kombinatsiya deyarli har doim «chegirma kutish»dan foydaliroq.",
-      ru: "Собственные акции Telegram нерегулярны и чаще касаются оплат внутри приложения. Более практичный источник — два постоянно работающих механизма: длинный пакет (в годовом цена за месяц ниже на 38%) и реферальные бонусы. Эта комбинация почти всегда выгоднее, чем «ждать скидку».",
+      uz: "Telegram'ning o'z aksiyalari muntazam emas va ko'pincha ilova ichidagi to'lovlarga taalluqli. Amaliyroq manba — doimiy ishlaydigan ikki mexanizm: uzoq muddatli paket (12 oylikda oylik narx {{foiz12}}% arzonlashadi) va referal bonuslar. Bu kombinatsiya deyarli har doim «chegirma kutish»dan foydaliroq.",
+      ru: "Собственные акции Telegram нерегулярны и чаще касаются оплат внутри приложения. Более практичный источник — два постоянно работающих механизма: длинный пакет (в годовом цена за месяц ниже на {{foiz12}}%) и реферальные бонусы. Эта комбинация почти всегда выгоднее, чем «ждать скидку».",
     },
     content: {
       uz: `Chegirmalarni ikki manbadan kutish mumkin — lekin ularning foydasi juda har xil.
@@ -757,7 +761,7 @@ Ya'ni bunga tayanib "kutib turish" amaliy strategiya emas.
 
 Bular har doim mavjud va aksiya kutish shart emas:
 
-**A. Uzoq muddatli paket.** 12 oylik olsangiz, oylik narx 57 000 dan 35 000 so'mga tushadi — bu **38% lik doimiy "chegirma"**. Hech bir mavsumiy aksiya bunday raqam bermaydi. [Hisob-kitob](/blog/telegram-premium-3-6-12-oy-qaysi-paket)
+**A. Uzoq muddatli paket.** 12 oylik olsangiz, oylik narx {{oyMing3}} dan {{oyMing12}} so'mga tushadi — bu **{{foiz12}}% lik doimiy "chegirma"**. Hech bir mavsumiy aksiya bunday raqam bermaydi. [Hisob-kitob](/blog/telegram-premium-3-6-12-oy-qaysi-paket)
 
 **B. Referal bonus.** Do'stlaringizni taklif qilasiz, ular xarid qilganda sizga bonus yoziladi va u keyingi xaridda chegirma sifatida ishlaydi. Cheklovsiz. [Qanday ishlaydi](/blog/premiumtg-referal-bonus)
 
@@ -791,7 +795,7 @@ Telegram иногда объявляет акции вокруг крупных 
 
 Они доступны всегда, и ждать акций не нужно:
 
-**A. Длинный пакет.** При покупке на 12 месяцев цена за месяц падает с 57 000 до 35 000 сум — это **постоянная «скидка» в 38%**. Ни одна сезонная акция такой цифры не даёт. [Расчёт](/blog/telegram-premium-3-6-12-oy-qaysi-paket)
+**A. Длинный пакет.** При покупке на 12 месяцев цена за месяц падает с {{oyMing3}} до {{oyMing12}} сум — это **постоянная «скидка» в {{foiz12}}%**. Ни одна сезонная акция такой цифры не даёт. [Расчёт](/blog/telegram-premium-3-6-12-oy-qaysi-paket)
 
 **B. Реферальный бонус.** Приглашаете друзей, за их покупки начисляется бонус, который работает как скидка на следующую покупку. Без ограничений. [Как это работает](/blog/premiumtg-referal-bonus)
 
@@ -932,6 +936,7 @@ Boshqa tejash usullari: [eng arzon yo'l qaysi](/blog/telegram-premium-arzon-soti
   {
     slug: "telegram-premium-vs-oddiy",
     date: "2026-06-11",
+    updated: "2026-12-25",
     category: "amaliy",
     priority: 0.75,
     keywords: [
@@ -1004,7 +1009,7 @@ Quyidagilardan **kamida ikkitasi** sizga tegishli bo'lsa, Premium o'zini oqlaydi
 - 400 tadan ko'p kanalga a'zosiz;
 - Telegram orqali ish yoki savdo qilasiz.
 
-> Narxlar: 3 oy — 172 000, 6 oy — 232 000, 12 oy — 422 000 so'm. [To'liq jadval](/blog/telegram-premium-narxi-2026)`,
+> Narxlar: 3 oy — {{narx3}}, 6 oy — {{narx6}}, 12 oy — {{narx12}} so'm. [To'liq jadval](/blog/telegram-premium-narxi-2026)`,
       ru: `Ответим честно — потому что Premium нужен не всем.
 
 ## Таблица различий
@@ -1054,14 +1059,14 @@ Quyidagilardan **kamida ikkitasi** sizga tegishli bo'lsa, Premium o'zini oqlaydi
 - состоите более чем в 400 каналах;
 - работаете или продаёте через Telegram.
 
-> Цены: 3 месяца — 172 000, 6 месяцев — 232 000, 12 месяцев — 422 000 сум. [Полная таблица](/blog/telegram-premium-narxi-2026)`,
+> Цены: 3 месяца — {{narx3}}, 6 месяцев — {{narx6}}, 12 месяцев — {{narx12}} сум. [Полная таблица](/blog/telegram-premium-narxi-2026)`,
     },
   },
 
   {
     slug: "telegram-premium-uzbekiston-2026-xulosa",
     date: "2026-06-14",
-    updated: "2026-08-03",
+    updated: "2026-12-25",
     category: "amaliy",
     priority: 0.85,
     featured: true,
@@ -1082,8 +1087,8 @@ Quyidagilardan **kamida ikkitasi** sizga tegishli bo'lsa, Premium o'zini oqlaydi
       en: "The cheapest and safest way to get Telegram Premium in Uzbekistan in 2026",
     },
     excerpt: {
-      uz: "Yakuniy formula: 12 oylik paket (422 000 so'm, oyiga ≈35 167 so'm) + referal bonuslar bilan keyingi yilga chegirma yig'ish. To'lov — Click, Payme, Paynet, Uzcard yoki Humo; kerak bo'ladigan yagona narsa — username; kutish — 10 soniya; support — 24/7.",
-      ru: "Итоговая формула: годовой пакет (422 000 сум, ≈35 167 сум в месяц) плюс накопление реферальных бонусов на следующий год. Оплата — Click, Payme, Paynet, Uzcard или Humo; всё, что нужно, — username; ожидание — 10 секунд; поддержка — 24/7.",
+      uz: "Yakuniy formula: 12 oylik paket ({{narx12}} so'm, oyiga ≈{{oy12}} so'm) + referal bonuslar bilan keyingi yilga chegirma yig'ish. To'lov — Click, Payme, Paynet, Uzcard yoki Humo; kerak bo'ladigan yagona narsa — username; kutish — odatda 5 soniyadan 2 daqiqagacha.",
+      ru: "Итоговая формула: годовой пакет ({{narx12}} сум, ≈{{oy12}} сум в месяц) плюс накопление реферальных бонусов на следующий год. Оплата — Click, Payme, Paynet, Uzcard или Humo; всё, что нужно, — username; ожидание — обычно от 5 секунд до 2 минут.",
     },
     content: {
       uz: `Bu maqola — barcha yo'llarni bir joyda jamlagan yakuniy xulosa.
@@ -1101,13 +1106,13 @@ Batafsil taqqoslash: [barcha usullar](/blog/telegram-premium-sotib-olish-uzbekis
 
 ## Yakuniy formula (2026)
 
-**1. Paket:** 12 oylik — 422 000 so'm, oyiga ≈35 167 so'm. Bu 3 oylikka nisbatan yil davomida 265 000 so'mdan ortiq tejaydi. [Hisob-kitob](/blog/telegram-premium-3-6-12-oy-qaysi-paket)
+**1. Paket:** 12 oylik — {{narx12}} so'm, oyiga ≈{{oy12}} so'm. Bu 3 oylikka nisbatan yil davomida {{farqMin}} so'mdan ortiq tejaydi. [Hisob-kitob](/blog/telegram-premium-3-6-12-oy-qaysi-paket)
 
 **2. To'lov:** Click, Payme, Paynet, Uzcard yoki Humo. Xorijiy karta, dollar hisobi va kripto hamyon kerak emas.
 
 **3. Kerak bo'ladigan yagona narsa:** Telegram username. Parol, SMS-kod yoki akkauntga kirish — hech biri. [Nega shunday](/blog/akkauntga-kirmasdan-premium-olish)
 
-**4. Kutish:** o'rtacha 10 soniya.
+**4. Kutish:** to'lov tasdiqlangach, odatda 5 soniyadan 2 daqiqagacha.
 
 **5. Keyingi yilga:** [referal bonuslar](/blog/premiumtg-referal-bonus) yig'ib boring — do'stlaringiz baribir Premium oladi.
 
@@ -1143,13 +1148,13 @@ Narxlar jadvali: [2026-yil narxlari](/blog/telegram-premium-narxi-2026) · Savol
 
 ## Итоговая формула (2026)
 
-**1. Пакет:** 12 месяцев — 422 000 сум, ≈35 167 сум в месяц. За год это экономит более 265 000 сум относительно трёхмесячного. [Расчёт](/blog/telegram-premium-3-6-12-oy-qaysi-paket)
+**1. Пакет:** 12 месяцев — {{narx12}} сум, ≈{{oy12}} сум в месяц. За год это экономит более {{farqMin}} сум относительно трёхмесячного. [Расчёт](/blog/telegram-premium-3-6-12-oy-qaysi-paket)
 
 **2. Оплата:** Click, Payme, Paynet, Uzcard или Humo. Иностранная карта, долларовый счёт и крипто-кошелёк не нужны.
 
 **3. Всё, что требуется:** Telegram username. Ни пароля, ни SMS-кода, ни входа в аккаунт. [Почему так](/blog/akkauntga-kirmasdan-premium-olish)
 
-**4. Ожидание:** в среднем 10 секунд.
+**4. Ожидание:** после подтверждения оплаты обычно от 5 секунд до 2 минут.
 
 **5. На следующий год:** копите [реферальные бонусы](/blog/premiumtg-referal-bonus) — ваши друзья всё равно будут покупать Premium.
 

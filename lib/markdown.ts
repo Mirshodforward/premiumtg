@@ -108,7 +108,7 @@ export function renderMarkdown(md: string): { html: string; toc: TocItem[] } {
         i++;
       }
       out.push(
-        `<div class="table-wrap"><table><thead>${head}</thead><tbody>${body.join(
+        `<div class="table-wrap" tabindex="0"><table><thead>${head}</thead><tbody>${body.join(
           "",
         )}</tbody></table></div>`,
       );

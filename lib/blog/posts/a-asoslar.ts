@@ -247,7 +247,7 @@ Obunani ulash — [10 soniyalik jarayon](/blog/username-orqali-premium-ulash), n
   {
     slug: "telegram-premium-narxi-2026",
     date: "2026-01-15",
-    updated: "2026-08-02",
+    updated: "2026-12-25",
     category: "asoslar",
     priority: 0.9,
     featured: true,
@@ -271,8 +271,8 @@ Obunani ulash — [10 soniyalik jarayon](/blog/username-orqali-premium-ulash), n
       en: "How much does Telegram Premium cost in Uzbekistan? 2026 prices",
     },
     excerpt: {
-      uz: "2026-yilda premiumtg.uz'da Telegram Premium narxlari: 3 oy — 172 000 so'm (oyiga ≈57 333), 6 oy — 232 000 so'm (oyiga ≈38 667), 12 oy — 422 000 so'm (oyiga ≈35 167). App Store orqali xuddi shu obuna oyiga 60–70 ming so'mga tushadi va xorijiy karta talab qiladi.",
-      ru: "Цены на Telegram Premium в 2026 году на premiumtg.uz: 3 месяца — 172 000 сум (≈57 333 в месяц), 6 месяцев — 232 000 сум (≈38 667), 12 месяцев — 422 000 сум (≈35 167). Через App Store та же подписка обходится в 60–70 тысяч сум в месяц и требует иностранную карту.",
+      uz: "2026-yilda premiumtg.uz'da Telegram Premium narxlari: 3 oy — {{narx3}} so'm (oyiga ≈{{oy3}}), 6 oy — {{narx6}} so'm (oyiga ≈{{oy6}}), 12 oy — {{narx12}} so'm (oyiga ≈{{oy12}}). App Store'da oylik obuna $3,99 (taxminan 48 300 so'm), unga Visa yoki Mastercard kerak.",
+      ru: "Цены на Telegram Premium в 2026 году на premiumtg.uz: 3 месяца — {{narx3}} сум (≈{{oy3}} в месяц), 6 месяцев — {{narx6}} сум (≈{{oy6}}), 12 месяцев — {{narx12}} сум (≈{{oy12}}). В App Store месячная подписка стоит $3,99 (около 48 300 сум), нужна Visa или Mastercard.",
     },
     content: {
       uz: `Telegram Premium narxi O'zbekistonda qayerdan olishingizga qarab keskin farq qiladi. Quyida barcha variantlar bir jadvalda.
@@ -281,58 +281,58 @@ Obunani ulash — [10 soniyalik jarayon](/blog/username-orqali-premium-ulash), n
 
 | Paket | Umumiy narx | Oyiga | Tejash |
 |---|---|---|---|
-| 3 oy | 172 000 so'm | ≈57 333 so'm | — |
-| 6 oy | 232 000 so'm | ≈38 667 so'm | ≈33% |
-| 12 oy | 422 000 so'm | ≈35 167 so'm | ≈39% |
-| Kirib berish — 1 oy | 50 000 so'm | 50 000 so'm | operator qo'lda ulaydi |
-| Kirib berish — 1 yil | 300 000 so'm | 25 000 so'm | operator qo'lda ulaydi |
+| 3 oy | {{narx3}} so'm | ≈{{oy3}} so'm | — |
+| 6 oy | {{narx6}} so'm | ≈{{oy6}} so'm | ≈{{foiz6}}% |
+| 12 oy | {{narx12}} so'm | ≈{{oy12}} so'm | ≈{{foiz12}}% |
+
+Bu narxlar QR yoki karta o'tkazmasi uchun. Click, Payme, Paynet va Uzum orqali to'lovda 12% qo'shiladi. Yakuniy summani bot to'lovdan oldin ko'rsatadi.
 
 ## Boshqa yo'llar bilan taqqoslash
 
-- **App Store / Google Play** — oyiga taxminan 5 dollar, ya'ni joriy kurs bilan 60–70 ming so'm. Ustiga Visa yoki Mastercard kerak, Uzcard va Humo ishlamaydi. [Nega qimmat](/blog/app-store-google-play-premium-qimmat)
+- **App Store** — O'zbekiston sahifasida oylik obuna $3,99, yillik $29,99. Markaziy bankning 2026-yil 25-dekabrdagi kursida bu taxminan 48 300 va 363 100 so'm. Visa yoki Mastercard kerak, Uzcard va Humo ishlamaydi. Obuna bekor qilinmaguncha o'zi uzayadi. [Nega qimmat](/blog/app-store-google-play-premium-qimmat)
 - **Fragment (TON)** — narxi pastroq bo'lishi mumkin, lekin kripto hamyon ochish, so'mni TON'ga aylantirish va kurs tebranishi qo'shiladi. [Batafsil](/blog/fragment-telegram-premium)
-- **Lokal avtomatik xizmatlar** — so'mda to'lov, 10 soniyada yetkazish, faqat username. Narx va qulaylik muvozanati eng yaxshi nuqtada.
+- **Lokal avtomatik xizmatlar** — so'mda to'lov, faqat username. To'lov tasdiqlangach, Premium odatda 5 soniyadan 2 daqiqagacha ulanadi. O'zi uzaymaydi.
 
 ## Nega muddat uzaygan sari arzonlashadi?
 
-Chunki har bir obunada doimiy xarajatlar bor: to'lov tizimi komissiyasi, server va support. Uzoq muddatli paketda bu xarajatlar bir marta hisoblanadi, shuning uchun oylik narx pasayadi. 12 oylik paket 3 oylikka nisbatan oyiga qariyb **22 000 so'm** tejaydi — yil davomida bu 265 000 so'mdan ortiq.
+Chunki har bir obunada doimiy xarajatlar bor: to'lov tizimi komissiyasi, server va support. Uzoq muddatli paketda bu xarajatlar bir marta hisoblanadi, shuning uchun oylik narx pasayadi. 12 oylik paket 3 oylikka nisbatan oyiga qariyb **{{tejash12}} so'm** tejaydi — yil davomida bu {{farqMin}} so'mdan ortiq.
 
-> Narxlar so'mda belgilangan va dollar kursiga bog'lanmagan — ya'ni kurs ko'tarilganda to'lovingiz o'zgarmaydi.
+> Narx vaqti-vaqti bilan o'zgaradi. To'lab bo'lingan muddatga bu ta'sir qilmaydi: 12 oyga olgan bo'lsangiz, yil oxirigacha qo'shimcha to'lamaysiz.
 
 ## Qaysi paketni tanlash kerak?
 
 Agar Telegramdan har kuni foydalansangiz — 12 oylik. Agar "avval sinab ko'ray" desangiz — 3 oylik. Batafsil hisob-kitob: [3, 6 va 12 oylik paketlardan qaysi biri foydaliroq](/blog/telegram-premium-3-6-12-oy-qaysi-paket).
 
-To'lov Click, Payme, Paynet, Uzcard yoki Humo orqali amalga oshiriladi va obuna 10 soniyada avtomatik faollashadi.`,
+To'lov Click, Payme, Paynet, Uzcard yoki Humo orqali amalga oshiriladi va obuna odatda 5 soniyadan 2 daqiqagacha faollashadi.`,
       ru: `Цена Telegram Premium в Узбекистане сильно зависит от того, где вы покупаете. Ниже все варианты в одной таблице.
 
 ## Актуальные цены (premiumtg.uz)
 
 | Пакет | Общая цена | В месяц | Экономия |
 |---|---|---|---|
-| 3 месяца | 172 000 сум | ≈57 333 сум | — |
-| 6 месяцев | 232 000 сум | ≈38 667 сум | ≈33% |
-| 12 месяцев | 422 000 сум | ≈35 167 сум | ≈39% |
-| Подключение — 1 месяц | 50 000 сум | 50 000 сум | оператор подключает вручную |
-| Подключение — 1 год | 300 000 сум | 25 000 сум | оператор подключает вручную |
+| 3 месяца | {{narx3}} сум | ≈{{oy3}} сум | — |
+| 6 месяцев | {{narx6}} сум | ≈{{oy6}} сум | ≈{{foiz6}}% |
+| 12 месяцев | {{narx12}} сум | ≈{{oy12}} сум | ≈{{foiz12}}% |
+
+Это цены для QR и перевода с карты. При оплате через Click, Payme, Paynet и Uzum добавляется 12%. Итоговую сумму бот показывает до оплаты.
 
 ## Сравнение с другими способами
 
-- **App Store / Google Play** — примерно 5 долларов в месяц, то есть 60–70 тысяч сум по текущему курсу. Плюс нужна Visa или Mastercard: Uzcard и Humo не работают. [Почему дороже](/blog/app-store-google-play-premium-qimmat)
+- **App Store** — на странице для Узбекистана месячная подписка стоит $3,99, годовая $29,99. По курсу Центрального банка на 25 декабря 2026 года это около 48 300 и 363 100 сум. Нужна Visa или Mastercard: Uzcard и Humo не работают. Подписка продлевается сама, пока вы её не отмените. [Почему дороже](/blog/app-store-google-play-premium-qimmat)
 - **Fragment (TON)** — цена может быть ниже, но добавляются крипто-кошелёк, обмен сума на TON и колебания курса. [Подробнее](/blog/fragment-telegram-premium)
-- **Локальные автоматические сервисы** — оплата в сумах, доставка за 10 секунд, только username. Лучший баланс цены и удобства.
+- **Локальные автоматические сервисы** — оплата в сумах, нужен только username. После подтверждения платежа Premium обычно подключается за время от 5 секунд до 2 минут. Сам не продлевается.
 
 ## Почему длинный срок дешевле?
 
-Потому что у каждой подписки есть постоянные расходы: комиссия платёжной системы, сервер и поддержка. В длинном пакете они считаются один раз, поэтому цена за месяц падает. Годовой пакет экономит около **22 000 сум в месяц** относительно трёхмесячного — за год это более 265 000 сум.
+Потому что у каждой подписки есть постоянные расходы: комиссия платёжной системы, сервер и поддержка. В длинном пакете они считаются один раз, поэтому цена за месяц падает. Годовой пакет экономит около **{{tejash12}} сум в месяц** относительно трёхмесячного — за год это более {{farqMin}} сум.
 
-> Цены зафиксированы в сумах и не привязаны к доллару — при росте курса ваш платёж не меняется.
+> Цены время от времени меняются. На уже оплаченный срок это не влияет: взяв 12 месяцев, до конца года вы ничего не доплачиваете.
 
 ## Какой пакет выбрать?
 
 Если пользуетесь Telegram каждый день — 12 месяцев. Если хотите сначала попробовать — 3 месяца. Подробный расчёт: [какой пакет выгоднее — 3, 6 или 12 месяцев](/blog/telegram-premium-3-6-12-oy-qaysi-paket).
 
-Оплата проходит через Click, Payme, Paynet, Uzcard или Humo, и подписка активируется автоматически за 10 секунд.`,
+Оплата проходит через Click, Payme, Paynet, Uzcard или Humo, и подписка обычно активируется за время от 5 секунд до 2 минут.`,
     },
   },
 
@@ -544,7 +544,7 @@ Eng arzon variantni topish uchun: [Telegram Premium arzon olishning eng oson yo'
   {
     slug: "telegram-premium-arzon-sotib-olish",
     date: "2026-01-26",
-    updated: "2026-08-01",
+    updated: "2026-12-25",
     category: "asoslar",
     priority: 0.85,
     featured: true,
@@ -566,8 +566,8 @@ Eng arzon variantni topish uchun: [Telegram Premium arzon olishning eng oson yo'
       en: "What is the easiest way to get Telegram Premium cheaply?",
     },
     excerpt: {
-      uz: "Eng arzon va ayni paytda eng oson yo'l — uzoq muddatli paketni lokal xizmat orqali so'mda olish. 12 oylik paketda oylik narx ≈35 167 so'mga tushadi, ya'ni 3 oylikka nisbatan har oyda ≈22 000 so'm tejaysiz. Ustiga referal bonuslar keyingi xaridni yanada arzonlashtiradi.",
-      ru: "Самый дешёвый и одновременно самый простой путь — взять длинный пакет в сумах через локальный сервис. В годовом пакете цена падает до ≈35 167 сум в месяц, то есть вы экономите ≈22 000 сум ежемесячно относительно трёхмесячного. Плюс реферальные бонусы удешевляют следующую покупку.",
+      uz: "Eng arzon va ayni paytda eng oson yo'l — uzoq muddatli paketni lokal xizmat orqali so'mda olish. 12 oylik paketda oylik narx ≈{{oy12}} so'mga tushadi, ya'ni 3 oylikka nisbatan har oyda ≈{{tejash12}} so'm tejaysiz. Ustiga referal bonuslar keyingi xaridni yanada arzonlashtiradi.",
+      ru: "Самый дешёвый и одновременно самый простой путь — взять длинный пакет в сумах через локальный сервис. В годовом пакете цена падает до ≈{{oy12}} сум в месяц, то есть вы экономите ≈{{tejash12}} сум ежемесячно относительно трёхмесячного. Плюс реферальные бонусы удешевляют следующую покупку.",
     },
     content: {
       uz: `"Arzon" degani har doim ham "eng past raqam" degani emas — jarayonga ketadigan vaqt va xavf ham hisobga olinishi kerak. Quyida uchta halol yo'l va ularning haqiqiy narxi.
@@ -578,11 +578,11 @@ Premium narxi muddatga qarab keskin arzonlashadi:
 
 | Paket | Oyiga | 3 oylikka nisbatan tejash |
 |---|---|---|
-| 3 oy | ≈57 333 so'm | — |
-| 6 oy | ≈38 667 so'm | ≈18 666 so'm / oy |
-| 12 oy | ≈35 167 so'm | ≈22 166 so'm / oy |
+| 3 oy | ≈{{oy3}} so'm | — |
+| 6 oy | ≈{{oy6}} so'm | ≈{{tejash6}} so'm / oy |
+| 12 oy | ≈{{oy12}} so'm | ≈{{tejash12}} so'm / oy |
 
-Yillik paketda yil davomida **265 000 so'mdan ortiq** tejaysiz. Bu eng katta va eng ishonchli chegirma — kutish yoki aksiya izlash kerak emas.
+Yillik paketda yil davomida **{{farqMin}} so'mdan ortiq** tejaysiz. Bu eng katta va eng ishonchli chegirma — kutish yoki aksiya izlash kerak emas.
 
 ## Yo'l 2 — referal bonuslar
 
@@ -607,11 +607,11 @@ Joriy narxlar: [2026-yil narxlari jadvali](/blog/telegram-premium-narxi-2026).`,
 
 | Пакет | В месяц | Экономия против 3 месяцев |
 |---|---|---|
-| 3 месяца | ≈57 333 сум | — |
-| 6 месяцев | ≈38 667 сум | ≈18 666 сум / мес |
-| 12 месяцев | ≈35 167 сум | ≈22 166 сум / мес |
+| 3 месяца | ≈{{oy3}} сум | — |
+| 6 месяцев | ≈{{oy6}} сум | ≈{{tejash6}} сум / мес |
+| 12 месяцев | ≈{{oy12}} сум | ≈{{tejash12}} сум / мес |
 
-За год на годовом пакете вы экономите **более 265 000 сум**. Это самая крупная и самая надёжная скидка — не нужно ждать акций.
+За год на годовом пакете вы экономите **более {{farqMin}} сум**. Это самая крупная и самая надёжная скидка — не нужно ждать акций.
 
 ## Путь 2 — реферальные бонусы
 
@@ -634,6 +634,7 @@ Joriy narxlar: [2026-yil narxlari jadvali](/blog/telegram-premium-narxi-2026).`,
   {
     slug: "telegram-premium-bepul-olish",
     date: "2026-01-29",
+    updated: "2026-12-25",
     category: "asoslar",
     priority: 0.7,
     keywords: [
@@ -680,7 +681,7 @@ Uchta haqiqiy, lekin kafolatlanmagan yo'l bor:
 
 ## Amaliy xulosa
 
-Agar Premium chindan kerak bo'lsa, eng to'g'ri yo'l — arzon rasmiy obuna. Yillik paketda oyiga ≈35 000 so'm chiqadi — bu ikki piyola kofe puliga bir oylik to'liq Premium degani.
+Agar Premium chindan kerak bo'lsa, eng to'g'ri yo'l — arzon rasmiy obuna. Yillik paketda oyiga ≈{{oyMing12}} so'm chiqadi — bu ikki piyola kofe puliga bir oylik to'liq Premium degani.
 
 Bepul kutib yurgandan ko'ra, [eng arzon variantni tanlab](/blog/telegram-premium-arzon-sotib-olish) va referal bonuslar yig'ib borish ancha foydaliroq.`,
       ru: `Честный ответ: **официального способа получить постоянный Premium бесплатно не существует.** Это подписочный продукт, и Telegram не раздаёт его бесплатно.
@@ -705,7 +706,7 @@ Bepul kutib yurgandan ko'ra, [eng arzon variantni tanlab](/blog/telegram-premium
 
 ## Практический вывод
 
-Если Premium действительно нужен, самый правильный путь — недорогая официальная подписка. В годовом пакете выходит ≈35 000 сум в месяц — это цена двух чашек кофе за целый месяц полного Premium.
+Если Premium действительно нужен, самый правильный путь — недорогая официальная подписка. В годовом пакете выходит ≈{{oyMing12}} сум в месяц — это цена двух чашек кофе за целый месяц полного Premium.
 
 Вместо ожидания «бесплатного» гораздо выгоднее [выбрать самый экономный вариант](/blog/telegram-premium-arzon-sotib-olish) и копить реферальные бонусы.`,
     },
@@ -714,7 +715,7 @@ Bepul kutib yurgandan ko'ra, [eng arzon variantni tanlab](/blog/telegram-premium
   {
     slug: "telegram-premium-3-6-12-oy-qaysi-paket",
     date: "2026-02-02",
-    updated: "2026-08-01",
+    updated: "2026-12-25",
     category: "asoslar",
     priority: 0.8,
     keywords: [
@@ -735,8 +736,8 @@ Bepul kutib yurgandan ko'ra, [eng arzon variantni tanlab](/blog/telegram-premium
       en: "Telegram Premium 3, 6 or 12 months — which plan is better value?",
     },
     excerpt: {
-      uz: "12 oylik paket eng past oylik narxni beradi: 422 000 so'm — oyiga ≈35 167 so'm. 6 oylik (232 000 so'm, oyiga ≈38 667) o'rta variant, 3 oylik (172 000 so'm, oyiga ≈57 333) esa sinab ko'rish uchun. Har kuni Telegramdan foydalansangiz, yillik paket bir yilda 265 000 so'mdan ortiq tejaydi.",
-      ru: "Годовой пакет даёт самую низкую цену за месяц: 422 000 сум — это ≈35 167 сум в месяц. Полугодовой (232 000 сум, ≈38 667 в месяц) — средний вариант, трёхмесячный (172 000 сум, ≈57 333) — чтобы попробовать. При ежедневном использовании годовой пакет экономит более 265 000 сум за год.",
+      uz: "12 oylik paket eng past oylik narxni beradi: {{narx12}} so'm — oyiga ≈{{oy12}} so'm. 6 oylik ({{narx6}} so'm, oyiga ≈{{oy6}}) o'rta variant, 3 oylik ({{narx3}} so'm, oyiga ≈{{oy3}}) esa sinab ko'rish uchun. Har kuni Telegramdan foydalansangiz, yillik paket bir yilda {{farqMin}} so'mdan ortiq tejaydi.",
+      ru: "Годовой пакет даёт самую низкую цену за месяц: {{narx12}} сум — это ≈{{oy12}} сум в месяц. Полугодовой ({{narx6}} сум, ≈{{oy6}} в месяц) — средний вариант, трёхмесячный ({{narx3}} сум, ≈{{oy3}}) — чтобы попробовать. При ежедневном использовании годовой пакет экономит более {{farqMin}} сум за год.",
     },
     content: {
       uz: `Keling, quruq raqamlar bilan hisoblaymiz — his-tuyg'usiz.
@@ -745,11 +746,11 @@ Bepul kutib yurgandan ko'ra, [eng arzon variantni tanlab](/blog/telegram-premium
 
 | Paket | Narx | Oyiga | Yiliga ekvivalent |
 |---|---|---|---|
-| 3 oy | 172 000 so'm | ≈57 333 so'm | ≈688 000 so'm |
-| 6 oy | 232 000 so'm | ≈38 667 so'm | ≈464 000 so'm |
-| 12 oy | 422 000 so'm | ≈35 167 so'm | 422 000 so'm |
+| 3 oy | {{narx3}} so'm | ≈{{oy3}} so'm | ≈{{yil3}} so'm |
+| 6 oy | {{narx6}} so'm | ≈{{oy6}} so'm | ≈{{yil6}} so'm |
+| 12 oy | {{narx12}} so'm | ≈{{oy12}} so'm | {{narx12}} so'm |
 
-Oxirgi ustun eng muhimi: agar yil davomida uzluksiz Premium ishlatmoqchi bo'lsangiz, 3 oylik paketni to'rt marta olish **688 000 so'm**ga tushadi, 12 oylik esa **422 000 so'm** — farq **266 000 so'm**.
+Oxirgi ustun eng muhimi: agar yil davomida uzluksiz Premium ishlatmoqchi bo'lsangiz, 3 oylik paketni to'rt marta olish **{{yil3}} so'm**ga tushadi, 12 oylik esa **{{narx12}} so'm** — farq **{{farq}} so'm**.
 
 ## Qaysi biri kimga?
 
@@ -771,18 +772,18 @@ Uchta amaliy sabab:
 
 Do'stga sovg'a qilayotgan bo'lsangiz, 3 oylik odatda yetarli va chiroyli sovg'a bo'ladi; yaqin do'st yoki hamkasb uchun 12 oylik — kuchli imo-ishora. [Sovg'a qilish qoidalari](/blog/telegram-premium-sovga-qilish)
 
-Qaysi paketni tanlamang, faollashuv bir xil: username kiritasiz, to'laysiz va 10 soniyada Premium yonadi.`,
+Qaysi paketni tanlamang, faollashuv bir xil: username kiritasiz, to'laysiz, Premium odatda 5 soniyadan 2 daqiqagacha yonadi.`,
       ru: `Посчитаем сухими цифрами, без эмоций.
 
 ## Расчёт
 
 | Пакет | Цена | В месяц | Эквивалент за год |
 |---|---|---|---|
-| 3 месяца | 172 000 сум | ≈57 333 сум | ≈688 000 сум |
-| 6 месяцев | 232 000 сум | ≈38 667 сум | ≈464 000 сум |
-| 12 месяцев | 422 000 сум | ≈35 167 сум | 422 000 сум |
+| 3 месяца | {{narx3}} сум | ≈{{oy3}} сум | ≈{{yil3}} сум |
+| 6 месяцев | {{narx6}} сум | ≈{{oy6}} сум | ≈{{yil6}} сум |
+| 12 месяцев | {{narx12}} сум | ≈{{oy12}} сум | {{narx12}} сум |
 
-Последний столбец — самый важный: если вы хотите пользоваться Premium весь год без перерыва, четыре трёхмесячных пакета обойдутся в **688 000 сум**, а годовой — в **422 000 сум**. Разница — **266 000 сум**.
+Последний столбец — самый важный: если вы хотите пользоваться Premium весь год без перерыва, четыре трёхмесячных пакета обойдутся в **{{yil3}} сум**, а годовой — в **{{narx12}} сум**. Разница — **{{farq}} сум**.
 
 ## Кому что подходит
 
@@ -804,7 +805,7 @@ Qaysi paketni tanlamang, faollashuv bir xil: username kiritasiz, to'laysiz va 10
 
 Если дарите другу, трёх месяцев обычно достаточно и это красивый подарок; близкому другу или коллеге 12 месяцев — сильный жест. [Правила дарения](/blog/telegram-premium-sovga-qilish)
 
-Какой бы пакет вы ни выбрали, активация одинаковая: вводите username, оплачиваете — и через 10 секунд Premium включён.`,
+Какой бы пакет вы ни выбрали, активация одинаковая: вводите username, оплачиваете, и Premium обычно включается за время от 5 секунд до 2 минут.`,
     },
   },
 ];

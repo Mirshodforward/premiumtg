@@ -1,6 +1,7 @@
 import { POSTS_AUTO } from "./posts/auto-index";
 import { POSTS_LATEST } from "./posts/g-latest";
 import { POST_UPDATES } from "./posts/h-reviewed";
+import { withPrices } from "./prices";
 import type { BlogSummary } from "./types";
 import type { Lang } from "@/lib/translations";
 import { POSTS_ASOSLAR } from "./posts/a-asoslar";
@@ -34,6 +35,12 @@ export const BLOG_POSTS: BlogPost[] = [
   ...POSTS_AMALIY,
 ]
   .map((p) => ({ ...p, ...(POST_UPDATES[p.slug] ?? {}) }))
+  .map((p) => ({
+    ...p,
+    title: withPrices(p.title),
+    excerpt: withPrices(p.excerpt),
+    content: withPrices(p.content),
+  }))
   .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 
 const BY_SLUG = new Map(BLOG_POSTS.map((p) => [p.slug, p]));

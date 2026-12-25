@@ -1,5 +1,5 @@
 import { BLOG_POSTS, CATEGORIES, getPostsByCategory } from "@/lib/blog";
-import { SITE, SITE_UPDATED, PREMIUM_PLANS, formatSom } from "@/lib/site";
+import { SITE, SITE_UPDATED, PREMIUM_PLANS, PAY_FEES, som } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -32,12 +32,11 @@ export function GET() {
   out.push("");
   out.push("Narxlar:");
   for (const p of PREMIUM_PLANS) {
-    const per = p.perMonth ? ` — oyiga ≈${formatSom(p.perMonth)}` : "";
-    out.push(`- ${p.duration}: ${formatSom(p.price)}${per}`);
+    out.push(`- ${p.duration}: ${som(p.price)} — oyiga ≈${som(p.perMonth)}`);
   }
   out.push("");
   out.push(
-    "Click, Payme, Paynet va Uzum Bank bo‘yicha qo‘llanmalar mavjud; to‘lov usuli buyurtmada tekshiriladi.",
+    `Bu narxlar QR yoki karta o‘tkazmasi uchun. Click, Payme, Paynet va Uzum orqali to‘lovda ${PAY_FEES.apps}% qo‘shiladi. Mavjud usullarni bot buyurtma paytida ko‘rsatadi.`,
   );
   out.push(`Qo'llab-quvvatlash: https://t.me/${SITE.supportUsername}`);
   out.push("");

@@ -2,77 +2,49 @@
 import Link from "next/link";
 import { useLang } from "./LanguageContext";
 import { SITE, botCtaUrl } from "@/lib/site";
-import { ArrowUpRightIcon } from "./icons";
+
 export default function Footer() {
-  const { lang, tr } = useLang();
-  const words =
-    lang === "ru"
-      ? [
-          "Больше возможностей. Каждый день.",
-          "Полезное",
-          "Связаться",
-          "Редакция и источники",
-        ]
-      : lang === "en"
-        ? [
-            "More possibilities. Every day.",
-            "Explore",
-            "Get in touch",
-            "Editorial policy & sources",
-          ]
-        : [
-            "Har kuni ko‘proq imkoniyat.",
-            "Foydali havolalar",
-            "Bog‘lanish",
-            "Tahririyat va manbalar",
-          ];
+  const { tr } = useLang();
+  const f = tr.footer;
+  const contacts = [
+    [f.bot, SITE.botUsername, botCtaUrl("footer")],
+    [f.support, SITE.supportUsername, SITE.supportUrl],
+    [f.channel, SITE.channelUsername, SITE.channelUrl],
+  ];
   return (
-    <footer className="site-footer">
-      <div className="container-wide">
-        <div className="footer-grid">
-          <div>
-            <Link href="/" className="brand">
-              <span className="brand-mark">
-                <img src="/brand/star-128.png" alt="" width={34} height={34} />
-              </span>
-              premium<span className="brand-light">tg</span>.
-            </Link>
-            <p className="footer-tagline">{words[0]}</p>
-            <p className="muted small">{tr.footer.trademark}</p>
-          </div>
-          <div>
-            <h2>{words[1]}</h2>
-            <Link href="/#narxlar">{tr.nav.pricing}</Link>
-            <Link href="/blog">{tr.nav.blog}</Link>
-            <Link href="/blog/telegram-premium-ozbekistonda-tolov-usullari">
-              Click, Payme, Paynet, Uzum Bank
-            </Link>
-            <Link href="/about">{words[3]}</Link>
-          </div>
-          <div>
-            <h2>{words[2]}</h2>
-            <a
-              href={botCtaUrl("footer")}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Telegram bot <ArrowUpRightIcon />
-            </a>
-            <a href={SITE.supportUrl} target="_blank" rel="noopener noreferrer">
-              {tr.nav.faq} <ArrowUpRightIcon />
-            </a>
-            <a href={SITE.channelUrl} target="_blank" rel="noopener noreferrer">
-              @{SITE.channelUsername} <ArrowUpRightIcon />
-            </a>
-          </div>
+    <footer className="foot">
+      <div className="wrap foot-in">
+        <div>
+          <Link href="/" className="brand">
+            <img src="/brand/star-224.webp" alt="" width={36} height={36} />
+            premiumtg
+          </Link>
+          <p className="fine">{f.trademark}</p>
+          <p className="fine">© {new Date().getFullYear()} Premiumtg</p>
         </div>
-        <div className="footer-bottom">
-          <span>
-            © {new Date().getFullYear()} Premiumtg. {tr.footer.rights}
-          </span>
-          <span>
-            O‘zbekiston uchun <span className="status-dot" /> UZS
-          </span>
+        <nav aria-label={f.sections}>
+          <h2>{f.sections}</h2>
+          <Link href="/#narxlar">{tr.nav.pricing}</Link>
+          <Link href="/blog/telegram-premium-ozbekistonda-tolov-usullari">
+            {f.methods}
+          </Link>
+          <Link href="/blog">{tr.nav.blog}</Link>
+          <Link href="/about">{f.about}</Link>
+        </nav>
+        <div>
+          <h2>{f.contact}</h2>
+          <dl>
+            {contacts.map(([label, username, href]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>
+                  <a href={href} target="_blank" rel="noopener noreferrer">
+                    @{username}
+                  </a>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </footer>

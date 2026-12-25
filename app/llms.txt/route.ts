@@ -1,5 +1,5 @@
 import { BLOG_POSTS } from "@/lib/blog";
-import { SITE, SITE_UPDATED, PREMIUM_PLANS, formatSom } from "@/lib/site";
+import { SITE, SITE_UPDATED, PREMIUM_PLANS, PAY_FEES, som } from "@/lib/site";
 export const dynamic = "force-static";
 export function GET() {
   const text = [
@@ -17,9 +17,9 @@ export function GET() {
     "",
     "## Saytdagi tariflar",
     ...PREMIUM_PLANS.map(
-      (p) =>
-        `- ${p.months} oy: ${formatSom(p.price)}. To‘lov butun muddat uchun.`,
+      (p) => `- ${p.months} oy: ${som(p.price)}. To‘lov butun muddat uchun.`,
     ),
+    `- Bu narxlar QR yoki karta o‘tkazmasi uchun. Click, Payme, Paynet va Uzum orqali ${PAY_FEES.apps}% qo‘shiladi.`,
     "",
     "## Maqolalar",
     ...BLOG_POSTS.map(

@@ -1,15 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Nunito } from "next/font/google";
+import { SN_Pro } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import { LanguageProvider } from "@/components/LanguageContext";
 
-// Yumaloq shrift — logodagi yulduzning yumaloq uchlariga mos; o‘zbek lotini va kirill
-const nunito = Nunito({
-  subsets: ["latin", "latin-ext", "cyrillic"],
-  variable: "--font-nunito",
-});
+// Bitta yumaloq shrift: sahifada ham, telefon ichidagi Telegram’da ham. Kirill qismi kerak bo‘lsa yuklanadi
+const snPro = SN_Pro({ subsets: ["latin"], variable: "--font" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.domain),
@@ -72,7 +69,7 @@ export const metadata: Metadata = {
     : undefined,
 };
 export const viewport: Viewport = {
-  themeColor: "#010524",
+  themeColor: "#07050c",
   width: "device-width",
   initialScale: 1,
 };
@@ -111,7 +108,12 @@ export default function RootLayout({
     ],
   };
   return (
-    <html lang="uz" className={nunito.variable} suppressHydrationWarning>
+    <html
+      lang="uz"
+      className={snPro.variable}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script
           type="application/ld+json"

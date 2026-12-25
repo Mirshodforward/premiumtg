@@ -31,6 +31,7 @@ export const POSTS_LATEST: BlogPost[] = [
   {
     slug: "telegram-premium-ozbekistonda-tolov-usullari",
     date: reviewed,
+    updated: "2026-12-25",
     reviewed,
     category: "xarid",
     priority: 0.9,
@@ -127,7 +128,7 @@ Quyidagi narxlar Premiumtg saytining tarif konfiguratsiyasidan olinadi. Ular bot
 | --- | --- | --- |
 ${priceTable}
 
-Oyiga hisoblangan raqam taqqoslash uchun: bu alohida oylik yechim yoki bo‘lib to‘lash emas. 12 oylik paketni olsangiz, jami 422 000 so‘m bir marta to‘lanadi. Uch oylik paketni to‘rt marta olish bilan solishtirganda farq 266 000 so‘m; bu amaldagi sayt narxlaridan hisoblangan, doimiy chegirma va’dasi emas.
+Oyiga hisoblangan raqam taqqoslash uchun: bu alohida oylik yechim yoki bo‘lib to‘lash emas. 12 oylik paketni olsangiz, jami {{narx12}} so‘m bir marta to‘lanadi. Uch oylik paketni to‘rt marta olish bilan solishtirganda farq {{farq}} so‘m; bu amaldagi sayt narxlaridan hisoblangan, doimiy chegirma va’dasi emas.
 
 ## To‘lov o‘tdi, lekin Premium yoqilmadi
 
@@ -185,7 +186,7 @@ Bu sotuvchi shartlari, buyurtma holati va to‘lov turiga bog‘liq. Xariddan ol
 
 ## Цены
 
-На сайте: 3 месяца — 172 000 сум, 6 месяцев — 232 000 сум, 12 месяцев — 422 000 сум. Оплата за весь срок. Эти данные взяты из конфигурации сайта, а не из проверки живого бота. Перед оплатой подтвердите актуальную сумму и условия доставки в заказе.`,
+На сайте: 3 месяца — {{narx3}} сум, 6 месяцев — {{narx6}} сум, 12 месяцев — {{narx12}} сум. Оплата за весь срок. Эти данные взяты из конфигурации сайта, а не из проверки живого бота. Перед оплатой подтвердите актуальную сумму и условия доставки в заказе.`,
     },
   },
   {

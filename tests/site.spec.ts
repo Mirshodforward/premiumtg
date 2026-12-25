@@ -90,7 +90,7 @@ test("plans, FAQ and language work without console errors", async ({
     .locator(".price-card")
     .filter({ has: page.locator('input[value="premium-12"]') })
     .click();
-  await expect(page.locator(".checkout-bar")).toContainText("422");
+  await expect(page.locator(".checkout-bar")).toContainText("388");
   await expect(page.locator('input[value="premium-12"]')).toBeChecked();
   const graph = await page
     .locator('script[type="application/ld+json"]')
@@ -108,10 +108,68 @@ test("plans, FAQ and language work without console errors", async ({
   );
   await page.locator("select").selectOption("ru");
   await expect(page.locator("html")).toHaveAttribute("lang", "ru");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Новые");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "в сумах",
+  );
   await page.reload();
   await expect(page.locator("select")).toHaveValue("ru");
   expect(errors).toEqual([]);
+});
+
+test("the phone shows the chosen feature and the term stays in sync", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/#fayl");
+  const list = page.locator(".caps a");
+  const scene = page.locator('.scene[data-at="now"]');
+  await expect(list).toHaveCount(8);
+  await expect(list.nth(2)).toHaveAttribute("aria-current", "true");
+  await expect(scene).toContainText("4 GB");
+  await list.nth(7).click();
+  await expect(list.nth(7)).toHaveAttribute("aria-current", "true");
+  await expect(scene).toHaveCount(1);
+  await page.goto("/");
+  await page.locator('input[name="hero-plan"][value="12"]').check();
+  await expect(page.locator('input[value="premium-12"]')).toBeChecked();
+});
+
+test("a late animation frame does not freeze the phone", async ({ page }) => {
+  // Band telefonda kadr vaqti so‘ralgan paytdan orqada qoladi: shu holatni doimiy qilamiz
+  await page.addInitScript(() => {
+    const frame = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = (run) => {
+      document.documentElement.dataset.asked = String(performance.now());
+      return frame((time) => run(time - 60));
+    };
+  });
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  await expect(page.locator(".stage .phone")).toHaveAttribute("data-live", "");
+  // Kirish harakati tinchisin: shundan keyingi varaqlash yangi kadr so‘raydi
+  await page.waitForFunction(
+    () =>
+      performance.now() - Number(document.documentElement.dataset.asked) > 500,
+    undefined,
+    { polling: 100 },
+  );
+  await page
+    .locator(".mark#fayl")
+    .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+  await expect(page.locator(".stage")).toHaveAttribute("data-scene", "3");
+  expect(errors).toEqual([]);
+});
+
+test("article prices come from the single price list", () => {
+  for (const post of BLOG_POSTS)
+    for (const text of [
+      ...Object.values(post.title),
+      ...Object.values(post.excerpt),
+      ...Object.values(post.content),
+    ])
+      expect(text, post.slug).not.toMatch(/\{\{|\}\}/);
 });
 
 test("blog filters, search, empty state and article navigation work", async ({

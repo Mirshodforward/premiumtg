@@ -1,0 +1,420 @@
+/*
+ * Bosh sahifadagi film: yulduz yo‘lagi, telefon va uning ichidagi Telegram ekranlari.
+ *   1 sahna · 2 bosh ekran matni · 3 imkoniyat matni va ro‘yxati · 4 telefon · 5 ekran bo‘laklari
+ *   6 Premium oynasi · 7 chat ekranlari · 8 profil · 9 story · 10 chegaralar · 11 bot do‘koni · 12 tor ekran
+ */
+
+/* 1 sahna */
+.film {
+  --step: 84svh;
+  --from: 28px;
+  position: relative;
+  height: calc(100lvh + var(--n) * var(--step) + 130svh);
+  background: var(--night);
+  color: #fff;
+}
+.stage {
+  --pad: max(32px, calc((100vw - 1400px) / 2));
+  --gap: clamp(18px, 2.6vw, 48px);
+  --ph: min(86svh, 880px, 72vw);
+  --k: calc(var(--ph) / 178);
+  /* Telefonning chap va o‘ng yonidagi ustun */
+  --col: calc((100vw - 2 * var(--pad) - 2 * var(--gap) - var(--k) * 90) / 2);
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  min-height: 600px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.stage.glow {
+  --x: 0.5;
+  --gs: max(1500px, 110vw);
+}
+.nur {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+[data-lit] > .nur {
+  opacity: 1;
+}
+/* Matn ortidagi yengil soya: halqa yorug‘ bo‘lsa ham oq yozuv o‘qiladi */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgb(7 5 12 / 0.6), transparent 130px),
+    radial-gradient(38% 52% at 12% 54%, rgb(7 5 12 / 0.62), transparent),
+    radial-gradient(38% 52% at 88% 54%, rgb(7 5 12 / 0.62), transparent);
+}
+.mark {
+  position: absolute;
+  left: 0;
+  top: calc(var(--i) * var(--step));
+  scroll-margin: 0;
+}
+
+/* 2 bosh ekran matni */
+.hero {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: var(--col) calc(var(--k) * 90) var(--col);
+  column-gap: var(--gap);
+  row-gap: 26px;
+  align-content: center;
+  padding: 44px var(--pad) 0;
+  transition:
+    opacity 0.4s,
+    scale 0.6s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.hero[inert] {
+  opacity: 0;
+  scale: 1.12;
+  pointer-events: none;
+}
+.hero h1 {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: inherit;
+  column-gap: inherit;
+  font-size: min(124px, calc(var(--col) / 4.32));
+  font-weight: 850;
+  line-height: 0.93;
+  letter-spacing: -0.045em;
+}
+.hero h1 span:last-child {
+  grid-column: 3;
+}
+.hero-l {
+  grid-column: 1;
+}
+.hero-l p {
+  max-width: 23em;
+  font-size: clamp(17px, 1.42vw, 20px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.hero-go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+.hero-go small {
+  display: none;
+}
+.hero-r {
+  grid-column: 3;
+  align-self: start;
+  width: min(100%, 400px);
+}
+.hero-r label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-top: 1px solid rgb(255 255 255 / 0.26);
+  font-size: clamp(18px, 1.5vw, 21px);
+  font-weight: 650;
+  cursor: pointer;
+}
+.hero-r input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  appearance: none;
+  border: 2px solid rgb(255 255 255 / 0.62);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.hero-r input:checked {
+  border: 7px solid #fff;
+}
+.hero-r label > span {
+  flex: 1;
+}
+.hero-r small {
+  display: block;
+  margin-top: 1px;
+  color: rgb(255 255 255 / 0.8);
+  font-size: 0.76em;
+  font-weight: 500;
+}
+.hero-r b {
+  font-weight: 750;
+  white-space: nowrap;
+}
+@media (max-width: 1040px) {
+  .hero-r label {
+    gap: 10px;
+    font-size: 17px;
+  }
+}
+
+/* 3 imkoniyat matni va ro‘yxati */
+.scene {
+  position: absolute;
+  left: var(--pad);
+  top: calc(50% + 22px);
+  width: var(--col);
+  max-width: 480px;
+  translate: 0 -50%;
+  opacity: 0;
+  scale: 0.93;
+  transform-origin: 100% 50%;
+  pointer-events: none;
+  transition:
+    opacity 0.32s,
+    scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.scene[data-at="prev"] {
+  scale: 1.1;
+}
+.scene[data-at="now"] {
+  opacity: 1;
+  scale: 1;
+  transition-delay: 0.12s;
+}
+.scene h2 {
+  font-size: min(58px, calc(var(--col) / 7.1));
+  font-weight: 820;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.scene p {
+  max-width: 25em;
+  margin-top: 20px;
+  font-size: clamp(17px, 1.36vw, 19.5px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.scene dl {
+  display: flex;
+  gap: 30px;
+  margin-top: 26px;
+}
+.scene dt {
+  color: rgb(255 255 255 / 0.8);
+  font-size: 15px;
+}
+.scene dd {
+  margin-top: 2px;
+  font-size: clamp(18px, 1.62vw, 24px);
+  font-weight: 760;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.scene dl div:last-child {
+  padding-left: 30px;
+  border-left: 1px solid rgb(255 255 255 / 0.32);
+}
+.glyph {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, var(--a), var(--b));
+  color: #fff;
+}
+.glyph svg {
+  width: 64%;
+  height: 64%;
+}
+.caps {
+  position: absolute;
+  right: var(--pad);
+  top: calc(50% + 22px);
+  width: min(var(--col), 330px);
+  translate: 0 -50%;
+  transition: opacity 0.4s;
+}
+.caps[inert] {
+  opacity: 0;
+  pointer-events: none;
+}
+.caps a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 0;
+  color: rgb(255 255 255 / 0.76);
+  font-size: clamp(16px, 1.3vw, 18px);
+  font-weight: 600;
+  line-height: 1.15;
+  transition: color 0.3s;
+}
+.caps .glyph {
+  opacity: 0.62;
+  transition:
+    opacity 0.3s,
+    scale 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.caps a:hover {
+  color: #fff;
+}
+.caps a[aria-current] {
+  color: #fff;
+  font-weight: 750;
+}
+.caps a[aria-current] .glyph,
+.caps a:hover .glyph {
+  opacity: 1;
+}
+.caps a[aria-current] .glyph {
+  scale: 1.22;
+}
+.segs {
+  display: none;
+}
+
+/* 4 telefon */
+.stage > .phone {
+  position: absolute;
+  left: calc(50% - var(--k) * 45);
+  top: calc(50% + 14px - var(--ph) / 2);
+  will-change: transform;
+}
+
+/* 12 tor ekran: matn tepada, telefon ostida */
+@media (max-width: 899px) {
+  .film {
+    --step: 78svh;
+  }
+  .stage {
+    --pad: 20px;
+    --text-gap: 18;
+    --ph: calc(min(76vw, 340px) / 78 * 178);
+    display: flex;
+    flex-direction: column;
+    height: 100lvh;
+  }
+  .stage::before {
+    background: linear-gradient(
+      rgb(7 5 12 / 0.74),
+      rgb(7 5 12 / 0.56) 36%,
+      transparent 60%
+    );
+  }
+  .hero {
+    position: relative;
+    inset: auto;
+    display: block;
+    padding: 84px var(--pad) 0;
+  }
+  .hero h1 {
+    display: block;
+    font-size: min(13.4vw, 76px);
+    line-height: 0.95;
+  }
+  .hero-l p {
+    max-width: 30em;
+    margin-top: 14px;
+    font-size: 17px;
+    line-height: 1.42;
+  }
+  .hero-go {
+    margin-top: 18px;
+  }
+  .hero-go .btn-glass {
+    display: none;
+  }
+  .hero-go .btn-prem {
+    min-height: 62px;
+    padding: 0 24px 0 28px;
+    gap: 20px;
+    border-radius: 31px;
+    text-align: left;
+  }
+  .hero-go small {
+    display: block;
+    margin-top: 1px;
+    font-size: 15px;
+    font-weight: 550;
+    letter-spacing: 0;
+  }
+  .hero-r {
+    display: none;
+  }
+  .stage > .phone {
+    position: relative;
+    left: auto;
+    top: auto;
+    flex: none;
+    margin: 18px auto 0;
+  }
+  .scene {
+    left: var(--pad);
+    right: var(--pad);
+    top: 92px;
+    width: auto;
+    max-width: 560px;
+    translate: none;
+    transform-origin: 50% 0;
+  }
+  .scene h2 {
+    font-size: min(8.4vw, 44px);
+    line-height: 1.02;
+  }
+  .scene p {
+    margin-top: 9px;
+    font-size: 16px;
+    line-height: 1.42;
+  }
+  .scene dl {
+    gap: 18px;
+    margin-top: 12px;
+  }
+  .scene dl div:last-child {
+    padding-left: 18px;
+  }
+  .scene dt {
+    font-size: 14px;
+  }
+  .scene dd {
+    margin-top: 0;
+    font-size: 17px;
+  }
+  .caps {
+    display: none;
+  }
+  .segs {
+    position: absolute;
+    inset: 72px var(--pad) auto;
+    display: flex;
+    gap: 5px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .stage:not([data-scene="0"]) .segs {
+    opacity: 1;
+  }
+  .segs i {
+    flex: 1;
+    height: 3px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.32);
+    overflow: hidden;
+  }
+  .segs i::after {
+    content: "";
+    display: block;
+    height: 100%;
+    background: #fff;
+    translate: -101% 0;
+    transition: translate 0.4s;
+  }
+  .segs i[data-on]::after {
+    translate: 0 0;
+  }
+}
